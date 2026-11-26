@@ -147,3 +147,13 @@ The calendar export and the charging check were tested with adb mocked only. No 
 | 73 | `git config user.name iotemylabs`; `git config user.email <GitHub noreply address>` | repo | commit identity for this repo only |
 | 74 | `sed -i ... LICENSE` | repo | added the fork copyright line under upstream's |
 | 75 | `git add -A`; `git commit`; `git push -u origin main` | repo | one commit on top of upstream 1.0.5, pushed to the fork |
+
+## 2026-11-26: image published
+
+| # | Command | Where | Result |
+|---|---------|-------|--------|
+| 76 | `docker push <img>:1.0.5-apprise.1` | host | denied: no GHCR login on this PC yet |
+| 77 | `docker login ghcr.io -u iotemylabs` (run by the owner, token not seen) | host | Login Succeeded |
+| 78 | start Docker Desktop (it was closed) | host | engine up |
+| 79 | `docker push <img>:1.0.5-apprise.1`; `docker push <img>:latest` | host | both tags on ghcr.io |
+| 80 | `docker buildx imagetools inspect <img>:latest`; anonymous token request to ghcr.io | host | image readable; see result for public/private |
